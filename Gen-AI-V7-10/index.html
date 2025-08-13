@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gen AI V6</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <script type="module" src="/app.js"></script>
+  
+    <!-- Safe error overlay to prevent blank screen -->
+    <script>
+      (function(){
+        if (window.__errorOverlayInstalled) return;
+        window.__errorOverlayInstalled = true;
+        window.addEventListener('error', function(e){
+          try{
+            var root = document.getElementById('root') || document.body;
+            var pre = document.createElement('pre');
+            pre.style.cssText = 'white-space:pre-wrap;background:#fff0f0;border:1px solid #fecaca;border-radius:12px;padding:12px;color:#b91c1c;font-size:13px;max-width:90vw;margin:12px auto;box-shadow:0 6px 24px rgba(0,0,0,.08)';
+            pre.textContent = (e && e.error && e.error.stack) || e.message || 'Unknown error';
+            root.innerHTML = '';
+            root.appendChild(pre);
+          }catch(_){}
+        }, true);
+      })();
+    </script>
+    <script>
+      // If React mount fails for any reason, show a minimal fallback UI
+      (function(){
+        function showFallback(){
+          var root = document.getElementById('root');
+          if (!root) return;
+          root.innerHTML = [
+            '<div style="max-width:640px;margin:40px auto;padding:18px;border:1px solid #e6e6ea;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,0.04)">',
+              '<div style="font-weight:800;font-size:18px;margin-bottom:8px">Gen AI V7.1</div>',
+              '<div style="color:#6b7280;font-size:14px">앱을 불러오는 중 오류가 발생했습니다. 새로고침하거나 나중에 다시 시도해주세요.</div>',
+              '<div style="margin-top:12px"><button onclick="location.reload()" style="background:#111;color:#fff;border:0;border-radius:10px;padding:10px 14px;cursor:pointer">새로고침</button></div>',
+            '</div>'
+          ].join('');
+        }
+        // If app.js doesn't mount anything within 2 seconds, show fallback
+        setTimeout(function(){
+          var root = document.getElementById('root');
+          if (!root) return;
+          var hasChild = root.children && root.children.length > 0;
+          if (!hasChild) showFallback();
+        }, 2000);
+      })();
+    </script>
+
+  </body>
+</html>
